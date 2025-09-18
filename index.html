@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Registro de Asistencia con Detección Facial</title>
+  <style>
+    body { font-family: Arial, sans-serif; display: flex; flex-direction: column; align-items: center; margin-top: 20px; }
+    #container { border: 1px solid #ccc; padding: 20px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); width: 100%; max-width: 400px; text-align: center; }
+    .input-group { margin-bottom: 15px; text-align: left; }
+    .input-group label { display: block; margin-bottom: 5px; font-weight: bold; }
+    .input-group input { width: calc(100% - 20px); padding: 10px; border: 1px solid #ddd; border-radius: 4px; }
+    button { padding: 10px 20px; background-color: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 16px; }
+    button:disabled { background-color: #cccccc; cursor: not-allowed; }
+    #webcam { width: 100%; max-width: 640px; border: 2px solid #ccc; display: block; margin: 10px auto; }
+    #canvas { display: none; /* Oculta el canvas para el usuario, solo se usa para captura */ }
+    #status, #message { margin-top: 10px; font-size: 18px; font-weight: bold; }
+    #videoContainer { display: none; /* Oculto por defecto */ }
+  </style>
+</head>
+<body>
+  <h1>Sistema de Registro de Asistencia</h1>
+
+  <div id="container">
+    <div id="formContainer">
+      <div class="input-group">
+        <label for="legajo">Número de Legajo:</label>
+        <input type="text" id="legajo" placeholder="Ej: 12345">
+      </div>
+      <div class="input-group">
+        <label for="clave">Clave:</label>
+        <input type="password" id="clave" placeholder="Ingresa tu clave">
+      </div>
+      <button id="confirmBtn" disabled>Confirmar</button>
+      <div id="message" style="margin-top: 15px; color: black;"></div>
+    </div>
+
+    <div id="videoContainer">
+      <p id="status">Cargando...</p>
+      <video id="webcam" autoplay playsinline></video>
+      <canvas id="canvas"></canvas> </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.3/vision_bundle.js" crossorigin="anonymous"></script>
+  <script src="app.js"></script>
+</body>
+</html>
